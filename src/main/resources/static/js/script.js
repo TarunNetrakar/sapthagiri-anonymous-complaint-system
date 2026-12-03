@@ -1430,3 +1430,146 @@ if (studentsTableBody) {
 }
 
 // ===== END ADMIN MANAGE STUDENTS =====
+
+// ===== ADMIN REPORTS & ANALYTICS =====
+
+const reportTotal = document.getElementById("reportTotal");
+
+if (reportTotal) {
+  async function loadAdminReports() {
+    const pendingElement = document.getElementById("reportPending");
+    const progressElement = document.getElementById("reportInProgress");
+    const resolvedElement = document.getElementById("reportResolved");
+    const rateElement = document.getElementById("reportResolutionRate");
+
+    const categoryBody = document.getElementById("categoryReportBody");
+    const departmentBody = document.getElementById("departmentReportBody");
+
+    try {
+      const response = await fetch("/api/complaints/admin/all", {
+        method: "GET",
+        credentials: "same-origin",
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      const complaints = await response.json();
+
+      if (!response.ok) {
+        throw new Error(complaints.message || "Unable to load report data.");
+      }
+
+      if (!Array.isArray(complaints)) {
+        throw new Error("Invalid report data received.");
+      }
+
+      const normalize = (value) =>
+        String(value || "")
+          .trim()
+          .toUpperCase()
+          .replaceAll(" ", "_");
+
+      const total = complaints.length;
+
+      const pending = complaints.filter(
+        (c) => normalize(c.status) === "PENDING",
+      ).length;
+
+      const inProgress = complaints.filter(
+        (c) => normalize(c.status) === "IN_PROGRESS",
+      ).length;
+
+      const resolved = complaints.filter(
+        (c) => normalize(c.status) === "RESOLVED",
+      ).length;
+
+      reportTotal.textContent = total;
+      pendingElement.textContent = pending;
+      progressElement.textContent = inProgress;
+      resolvedElement.textContent = resolved;
+
+      rateElement.textContent =
+        total === 0 ? "0%" : Math.round((resolved / total) * 100) + "%";
+
+      function buildReport(items, key, includeProgress) {
+        const groups = {};
+
+        items.forEach((complaint) => {
+          const name = String(complaint[key] || "Uncategorized").trim();
+
+          if (!groups[name]) {
+            groups[name] = {
+              total: 0,
+              pending: 0,
+              progress: 0,
+              resolved: 0,
+            };
+          }
+
+          groups[name].total++;
+
+          const status = normalize(complaint.status);
+
+          if (status === "PENDING") groups[name].pending++;
+          if (status === "IN_PROGRESS") groups[name].progress++;
+          if (status === "RESOLVED") groups[name].resolved++;
+        });
+
+        const entries = Object.entries(groups);
+
+        if (entries.length === 0) {
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = includeProgress ? 5 : 4;
+          cell.className = "empty-table";
+          cell.textContent = "No report data available.";
+          row.appendChild(cell);
+          return [row];
+        }
+
+        return entries.map(([name, data]) => {
+          const row = document.createElement("tr");
+
+          const values = includeProgress
+            ? [name, data.total, data.pending, data.progress, data.resolved]
+            : [name, data.total, data.resolved, data.pending];
+
+          values.forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+          });
+
+          return row;
+        });
+      }
+
+      categoryBody.replaceChildren(
+        ...buildReport(complaints, "category", true),
+      );
+
+      departmentBody.replaceChildren(
+        ...buildReport(complaints, "department", false),
+      );
+    } catch (error) {
+      console.error("Admin reports error:", error);
+
+      reportTotal.textContent = "—";
+      pendingElement.textContent = "—";
+      progressElement.textContent = "—";
+      resolvedElement.textContent = "—";
+      rateElement.textContent = "—";
+
+      categoryBody.innerHTML =
+        '<tr><td colspan="5" class="empty-table">Unable to load category report.</td></tr>';
+
+      departmentBody.innerHTML =
+        '<tr><td colspan="4" class="empty-table">Unable to load department report.</td></tr>';
+    }
+  }
+
+  loadAdminReports();
+}
+
+// ===== END ADMIN REPORTS & ANALYTICS =====

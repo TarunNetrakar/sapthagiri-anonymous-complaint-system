@@ -397,8 +397,24 @@
             }
           }
 
-          // Student count API is not implemented yet.
-          studentsElement.textContent = "—";
+          // Fetch registered students
+          const studentsResponse = await fetch("/api/auth/admin/students", {
+            method: "GET",
+            credentials: "same-origin",
+          });
+
+          if (studentsResponse.ok) {
+            const students = await studentsResponse.json();
+
+            if (Array.isArray(students)) {
+              studentsElement.textContent = students.length;
+            } else {
+              studentsElement.textContent = "—";
+            }
+          } else {
+            studentsElement.textContent = "—";
+            console.error("Unable to load registered students.");
+          }
 
           // Sort complaints by submission date
           const sortedComplaints = [...complaints].sort(
