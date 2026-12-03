@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">S</div>
+          <div>
+            <h3>Student Portal</h3>
+            <p>Welcome, Student</p>
+          </div>
+        </div>
+
+        <!-- Separate Page Navigation -->
+        <nav class="sidebar-nav">
+          <a href="student-dashboard.html" class="nav-link active">
+            ⌂ Dashboard
+          </a>
+
+          <a href="submit-complaint.html" class="nav-link">
+            ✚ Submit Complaint
+          </a>
+
+          <a href="my-complaints.html" class="nav-link"> ▤ My Complaints </a>
+
+          <a href="track-complaint.html" class="nav-link">
+            ⌕ Track Complaint
+          </a>
+
+          <a href="help-support.html" class="nav-link"> ? Help & Support </a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout"> ↪ Logout </a>
+      </aside>
+
+      <!-- Dashboard Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Student Dashboard</h1>
+            <p>Anonymous College Complaint Management System</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">S</div>
+            <span>Student</span>
+          </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="dashboard-welcome">
+          <div>
+            <h2>Welcome to Your Student Portal!</h2>
+            <p>
+              Your voice matters. Report concerns safely and track their
+              progress privately.
+            </p>
+          </div>
+        </section>
+
+        <!-- Complaint Statistics -->
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <span>Total Complaints</span>
+            <h2>00</h2>
+            <p>Complaints submitted</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending</span>
+            <h2>00</h2>
+            <p>Awaiting review</p>
+          </div>
+
+          <div class="stat-card">
+            <span>In Progress</span>
+            <h2>00</h2>
+            <p>Currently being handled</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Resolved</span>
+            <h2>00</h2>
+            <p>Successfully resolved</p>
+          </div>
+        </section>
+
+        <!-- Quick Action -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Quick Actions</h2>
+            <p>Access your complaint management services.</p>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>Submit Complaint</h3>
+              <p>Report a concern anonymously.</p>
+              <a href="submit-complaint.html" class="dashboard-primary-btn">
+                Submit Now →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>My Complaints</h3>
+              <p>View your submitted complaints.</p>
+              <a href="my-complaints.html" class="dashboard-primary-btn">
+                View Complaints →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Track Complaint</h3>
+              <p>Check the progress of a complaint.</p>
+              <a href="track-complaint.html" class="dashboard-primary-btn">
+                Track Now →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Help & Support</h3>
+              <p>Find guidance about using the portal.</p>
+              <a href="help-support.html" class="dashboard-primary-btn">
+                Get Help →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

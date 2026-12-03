@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assign Complaints | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">A</div>
+          <div>
+            <h3>Administrator</h3>
+            <p>Admin Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="admin-complaints.html" class="nav-link"
+            >▤ Manage Complaints</a
+          >
+          <a href="admin-students.html" class="nav-link">♙ Manage Students</a>
+          <a href="admin-teachers.html" class="nav-link">♙ Manage Teachers</a>
+          <a href="admin-assignments.html" class="nav-link active"
+            >⇄ Assign Complaints</a
+          >
+          <a href="admin-reports.html" class="nav-link"
+            >▥ Reports & Analytics</a
+          >
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Assign Complaints</h1>
+            <p>Allocate complaints to the appropriate teachers.</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">A</div>
+            <span>Administrator</span>
+          </div>
+        </header>
+
+        <!-- Assignment Form -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>New Assignment</h2>
+            <p>Select a complaint and assign it to a teacher.</p>
+          </div>
+
+          <div class="complaint-form">
+            <div class="complaint-form-group">
+              <label for="assignmentComplaint">Select Complaint *</label>
+              <select id="assignmentComplaint" required>
+                <option value="">Select a complaint</option>
+              </select>
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="assignmentTeacher">Select Teacher *</label>
+              <select id="assignmentTeacher" required>
+                <option value="">Select a teacher</option>
+              </select>
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="assignmentRemarks">Assignment Remarks</label>
+              <textarea
+                id="assignmentRemarks"
+                rows="4"
+                placeholder="Enter instructions or assignment remarks..."
+              ></textarea>
+            </div>
+
+            <div class="complaint-form-actions">
+              <button type="reset" class="complaint-reset-btn">
+                Clear Form
+              </button>
+
+              <button
+                type="button"
+                id="assignComplaintButton"
+                class="dashboard-primary-btn"
+              >
+                Assign Complaint →
+              </button>
+            </div>
+
+            <p id="assignmentMessage"></p>
+          </div>
+        </section>
+
+        <!-- Assignment Records -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Assignment Records</h2>
+            <p>View complaints assigned to teachers.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Complaint Title</th>
+                  <th>Assigned Teacher</th>
+                  <th>Department</th>
+                  <th>Assignment Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="assignmentTableBody">
+                <tr>
+                  <td colspan="6" class="empty-table">
+                    No assignments available yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Anonymous Complaint Protection</h3>
+          <p>
+            Assignments must contain only complaint-related information. Student
+            identities and private Tracking PINs must never be disclosed to
+            teachers.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

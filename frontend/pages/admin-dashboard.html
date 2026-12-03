@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">A</div>
+          <div>
+            <h3>Administrator</h3>
+            <p>Admin Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="admin-dashboard.html" class="nav-link active">⌂ Dashboard</a>
+          <a href="admin-complaints.html" class="nav-link"
+            >▤ Manage Complaints</a
+          >
+          <a href="admin-students.html" class="nav-link">♙ Manage Students</a>
+          <a href="admin-teachers.html" class="nav-link">♙ Manage Teachers</a>
+          <a href="admin-assignments.html" class="nav-link"
+            >⇄ Assign Complaints</a
+          >
+          <a href="admin-reports.html" class="nav-link"
+            >▥ Reports & Analytics</a
+          >
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header">
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>Anonymous College Complaint Management System</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">A</div>
+            <span>Administrator</span>
+          </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="dashboard-welcome">
+          <div>
+            <h2>Welcome to the Admin Portal!</h2>
+            <p>
+              Monitor complaints, manage users and ensure timely resolution of
+              university concerns.
+            </p>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <span>Total Complaints</span>
+            <h2>00</h2>
+            <p>All submitted complaints</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending Complaints</span>
+            <h2>00</h2>
+            <p>Awaiting assignment</p>
+          </div>
+
+          <div class="stat-card">
+            <span>In Progress</span>
+            <h2>00</h2>
+            <p>Currently being handled</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Resolved</span>
+            <h2>00</h2>
+            <p>Successfully completed</p>
+          </div>
+        </section>
+
+        <!-- User Statistics -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>University Users</h2>
+            <p>Overview of registered portal users.</p>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <span>Registered Students</span>
+              <h2>00</h2>
+              <p>Student accounts</p>
+            </div>
+
+            <div class="stat-card">
+              <span>Registered Teachers</span>
+              <h2>00</h2>
+              <p>Teacher accounts</p>
+            </div>
+
+            <div class="stat-card">
+              <span>Unassigned Complaints</span>
+              <h2>00</h2>
+              <p>Require teacher assignment</p>
+            </div>
+
+            <div class="stat-card">
+              <span>Resolution Rate</span>
+              <h2>0%</h2>
+              <p>Complaints resolved</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Administrative Actions</h2>
+            <p>Quick access to important management functions.</p>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>Manage Complaints</h3>
+              <p>Review and monitor submitted complaints.</p>
+              <a
+                href="admin-complaints.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                View Complaints →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Manage Students</h3>
+              <p>View and manage registered student accounts.</p>
+              <a
+                href="admin-students.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                View Students →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Manage Teachers</h3>
+              <p>Manage teacher accounts and departments.</p>
+              <a
+                href="admin-teachers.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                View Teachers →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Assign Complaints</h3>
+              <p>Assign complaints to the appropriate teachers.</p>
+              <a
+                href="admin-assignments.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                Assign Now →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Complaints -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Recent Complaints</h2>
+            <p>Latest complaints submitted through the portal.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td colspan="5" class="empty-table">
+                    No complaints available yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Student Privacy Protection</h3>
+          <p>
+            Student identity and authentication information must remain separate
+            from anonymous complaint records. Complaint handlers should only
+            access the information necessary to resolve issues.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">T</div>
+          <div>
+            <h3>Teacher Portal</h3>
+            <p>Welcome, Teacher</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="teacher-dashboard.html" class="nav-link active">
+            ⌂ Dashboard
+          </a>
+
+          <a href="teacher-complaints.html" class="nav-link">
+            ▤ Assigned Complaints
+          </a>
+
+          <a href="teacher-profile.html" class="nav-link"> ♙ My Profile </a>
+
+          <a href="teacher-help-support.html" class="nav-link"
+            >? Help & Support</a
+          >
+        </nav>
+
+        <a href="login.html" class="sidebar-logout"> ↪ Logout </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header">
+          <div>
+            <h1>Teacher Dashboard</h1>
+            <p>Anonymous College Complaint Management System</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">T</div>
+            <span>Teacher</span>
+          </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="dashboard-welcome">
+          <div>
+            <h2>Welcome to Your Teacher Portal!</h2>
+            <p>
+              Review assigned complaints, update their progress and help resolve
+              university concerns.
+            </p>
+          </div>
+        </section>
+
+        <!-- Complaint Statistics -->
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <span>Total Assigned</span>
+            <h2>00</h2>
+            <p>Complaints assigned to you</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending</span>
+            <h2>00</h2>
+            <p>Awaiting your review</p>
+          </div>
+
+          <div class="stat-card">
+            <span>In Progress</span>
+            <h2>00</h2>
+            <p>Currently being handled</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Resolved</span>
+            <h2>00</h2>
+            <p>Successfully resolved</p>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Quick Actions</h2>
+            <p>Manage complaints assigned to your department.</p>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>View Assigned Complaints</h3>
+              <p>Review complaints assigned to you by the administrator.</p>
+              <a
+                href="teacher-complaints.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                View Complaints →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Update Complaint Status</h3>
+              <p>Update complaint progress and record resolution remarks.</p>
+              <a
+                href="teacher-complaints.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                Update Status →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Assigned Complaints -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Recent Assigned Complaints</h2>
+            <p>Latest complaints assigned to your account.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Date Assigned</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td colspan="5" class="empty-table">
+                    No complaints have been assigned yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Student Privacy Protection</h3>
+          <p>
+            Student identities are not displayed to complaint handlers. Access
+            only the complaint information required to review and resolve
+            assigned issues.
+          </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

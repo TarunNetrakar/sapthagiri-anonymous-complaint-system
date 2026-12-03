@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assigned Complaints | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">T</div>
+          <div>
+            <h3>Teacher Portal</h3>
+            <p>Welcome, Teacher</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="teacher-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="teacher-complaints.html" class="nav-link active"
+            >▤ Assigned Complaints</a
+          >
+          <a href="teacher-profile.html" class="nav-link">♙ My Profile</a>
+          <a href="teacher-help-support.html" class="nav-link"
+            >? Help & Support</a
+          >
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Assigned Complaints</h1>
+            <p>Review and manage complaints assigned to you.</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">T</div>
+            <span>Teacher</span>
+          </div>
+        </header>
+
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <span>Total Assigned</span>
+            <h2 id="teacherTotalAssigned">00</h2>
+            <p>Complaints assigned to you</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending</span>
+            <h2 id="teacherPending">00</h2>
+            <p>Awaiting review</p>
+          </div>
+
+          <div class="stat-card">
+            <span>In Progress</span>
+            <h2 id="teacherInProgress">00</h2>
+            <p>Currently handling</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Resolved</span>
+            <h2 id="teacherResolved">00</h2>
+            <p>Successfully completed</p>
+          </div>
+        </section>
+
+        <section class="complaint-filters">
+          <input
+            type="search"
+            id="teacherComplaintSearch"
+            placeholder="Search Complaint ID or title"
+          />
+
+          <select id="teacherStatusFilter">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Under Review">Under Review</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+        </section>
+
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>My Assigned Records</h2>
+            <p>Complaints assigned to your department or account.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="teacherComplaintsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-table">
+                    Loading assigned complaints...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="privacy-notice">
+          <h3>🔒 Student Privacy Protection</h3>
+          <p>
+            Student identities and private Tracking PINs must remain
+            confidential. Only complaint information necessary for resolution
+            should be accessed.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

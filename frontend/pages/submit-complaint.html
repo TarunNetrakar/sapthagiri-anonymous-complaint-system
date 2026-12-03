@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit Complaint | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">S</div>
+          <div>
+            <h3>Student Portal</h3>
+            <p>Welcome, Student</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="student-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="submit-complaint.html" class="nav-link active"
+            >✚ Submit Complaint</a
+          >
+          <a href="my-complaints.html" class="nav-link">▤ My Complaints</a>
+          <a href="track-complaint.html" class="nav-link">⌕ Track Complaint</a>
+          <a href="help-support.html" class="nav-link">? Help & Support</a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Submit a Complaint</h1>
+            <p>Anonymous College Complaint Management System</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">S</div>
+            <span>Student</span>
+          </div>
+        </header>
+
+        <section class="dashboard-welcome">
+          <div>
+            <h2>Your Voice Matters!</h2>
+            <p>
+              Report an issue or concern. Provide accurate details so the
+              university can review it appropriately.
+            </p>
+          </div>
+        </section>
+
+        <!-- Complaint Form -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Complaint Details</h2>
+            <p>Complete the fields below to submit your complaint.</p>
+          </div>
+
+          <form id="complaintForm" class="complaint-form">
+            <div class="complaint-form-group">
+              <label for="category">Complaint Category *</label>
+
+              <select id="category" required>
+                <option value="">Select a category</option>
+                <option value="Academic">Academic</option>
+                <option value="Faculty">Faculty</option>
+                <option value="Infrastructure">Infrastructure</option>
+                <option value="Laboratory">Laboratory</option>
+                <option value="Hostel">Hostel</option>
+                <option value="Library">Library</option>
+                <option value="Canteen">Canteen</option>
+                <option value="Transport">Transport</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="department">Department *</label>
+
+              <select id="department" required>
+                <option value="">Select department</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Science">Information Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Administration">Administration</option>
+                <option value="General">General / Other</option>
+              </select>
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="complaintTitle">Complaint Title *</label>
+
+              <input
+                type="text"
+                id="complaintTitle"
+                placeholder="Enter a short title for your complaint"
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="description">Complaint Description *</label>
+
+              <textarea
+                id="description"
+                rows="7"
+                placeholder="Describe the issue clearly, including relevant details..."
+                maxlength="3000"
+                required
+              ></textarea>
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="attachment">Supporting Document (Optional)</label>
+
+              <input
+                type="file"
+                id="attachment"
+                accept=".pdf,.jpg,.jpeg,.png"
+              />
+
+              <small>Accepted formats: PDF, JPG and PNG.</small>
+            </div>
+
+            <div class="complaint-anonymity">
+              <h3>🔒 Anonymous Submission</h3>
+              <p>
+                Your complaint should not contain your name, university ID,
+                phone number or other identifying information. Your
+                authentication details must be stored separately from complaint
+                records.
+              </p>
+            </div>
+
+            <label class="complaint-confirmation">
+              <input type="checkbox" id="confirmDetails" required />
+              I confirm that the information provided is accurate.
+            </label>
+
+            <div class="complaint-form-actions">
+              <button type="reset" class="complaint-reset-btn">
+                Clear Form
+              </button>
+
+              <button type="submit" class="dashboard-primary-btn">
+                Submit Complaint →
+              </button>
+            </div>
+
+            <p id="complaintMessage" class="login-message"></p>
+          </form>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

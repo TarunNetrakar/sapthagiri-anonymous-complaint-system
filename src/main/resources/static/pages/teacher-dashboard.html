@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Dashboard | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">T</div>
+          <div>
+            <h3>Teacher Portal</h3>
+            <p>Welcome, Teacher</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="teacher-dashboard.html" class="nav-link active">
+            ⌂ Dashboard
+          </a>
+
+          <a href="teacher-complaints.html" class="nav-link">
+            ▤ Assigned Complaints
+          </a>
+
+          <a href="teacher-profile.html" class="nav-link"> ♙ My Profile </a>
+
+          <a href="teacher-help-support.html" class="nav-link">
+            ? Help & Support
+          </a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout"> ↪ Logout </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <!-- Header -->
+        <header class="dashboard-header">
+          <div>
+            <h1>Teacher Dashboard</h1>
+            <p>Anonymous College Complaint Management System</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">T</div>
+            <span>Teacher</span>
+          </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="dashboard-welcome">
+          <div>
+            <h2>Welcome to Your Teacher Portal!</h2>
+            <p>
+              Review assigned complaints, update their progress and help resolve
+              university concerns.
+            </p>
+          </div>
+        </section>
+
+        <!-- Live Complaint Statistics -->
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <span>Total Assigned</span>
+            <h2 id="teacherTotalAssigned">0</h2>
+            <p>Complaints assigned to you</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending</span>
+            <h2 id="teacherPending">0</h2>
+            <p>Awaiting your review</p>
+          </div>
+
+          <div class="stat-card">
+            <span>In Progress</span>
+            <h2 id="teacherInProgress">0</h2>
+            <p>Currently being handled</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Resolved</span>
+            <h2 id="teacherResolved">0</h2>
+            <p>Successfully resolved</p>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Quick Actions</h2>
+            <p>Manage complaints assigned to your department.</p>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-card">
+              <h3>View Assigned Complaints</h3>
+              <p>Review complaints assigned to you by the administrator.</p>
+
+              <a
+                href="teacher-complaints.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                View Complaints →
+              </a>
+            </div>
+
+            <div class="stat-card">
+              <h3>Update Complaint Status</h3>
+              <p>Update complaint progress and record resolution remarks.</p>
+
+              <a
+                href="teacher-complaints.html"
+                class="dashboard-primary-btn"
+                style="
+                  display: inline-block;
+                  text-decoration: none;
+                  margin-top: 15px;
+                "
+              >
+                Update Status →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Assigned Complaints -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Recent Assigned Complaints</h2>
+            <p>Latest complaints assigned to your account.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="teacherDashboardComplaints">
+                <tr>
+                  <td colspan="5" class="empty-table">Loading complaints...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Student Privacy Protection</h3>
+          <p>
+            Student identities are not displayed to complaint handlers. Access
+            only the complaint information required to review and resolve
+            assigned issues.
+          </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+
+    <!-- Teacher Dashboard Backend Integration -->
+    <script>
+      document.addEventListener("DOMContentLoaded", async function () {
+        const totalElement = document.getElementById("teacherTotalAssigned");
+        const pendingElement = document.getElementById("teacherPending");
+        const progressElement = document.getElementById("teacherInProgress");
+        const resolvedElement = document.getElementById("teacherResolved");
+        const tableBody = document.getElementById("teacherDashboardComplaints");
+
+        function showError(message) {
+          tableBody.innerHTML = "";
+
+          const row = document.createElement("tr");
+          const cell = document.createElement("td");
+
+          cell.colSpan = 5;
+          cell.className = "empty-table";
+          cell.textContent = message;
+
+          row.appendChild(cell);
+          tableBody.appendChild(row);
+        }
+
+        function formatDate(dateValue) {
+          if (!dateValue) return "N/A";
+
+          const date = new Date(dateValue);
+
+          if (Number.isNaN(date.getTime())) return "N/A";
+
+          return date.toLocaleDateString("en-IN");
+        }
+
+        try {
+          const response = await fetch("/api/complaints/assigned", {
+            method: "GET",
+            credentials: "same-origin",
+          });
+
+          if (response.status === 401 || response.status === 403) {
+            showError("Session expired or access denied. Please log in again.");
+            return;
+          }
+
+          if (!response.ok) {
+            throw new Error("Unable to load assigned complaints.");
+          }
+
+          const complaints = await response.json();
+
+          if (!Array.isArray(complaints)) {
+            throw new Error("Unexpected response received from the server.");
+          }
+
+          // Calculate statistics
+          const total = complaints.length;
+
+          const pending = complaints.filter(
+            (c) => (c.status || "").toUpperCase() === "PENDING",
+          ).length;
+
+          const inProgress = complaints.filter(
+            (c) => (c.status || "").toUpperCase() === "IN_PROGRESS",
+          ).length;
+
+          const resolved = complaints.filter(
+            (c) => (c.status || "").toUpperCase() === "RESOLVED",
+          ).length;
+
+          // Update dashboard cards
+          totalElement.textContent = total;
+          pendingElement.textContent = pending;
+          progressElement.textContent = inProgress;
+          resolvedElement.textContent = resolved;
+
+          // Clear existing table rows
+          tableBody.innerHTML = "";
+
+          if (complaints.length === 0) {
+            showError("No complaints have been assigned to you yet.");
+            return;
+          }
+
+          // Display latest complaints first
+          const sortedComplaints = [...complaints].sort(
+            (a, b) =>
+              new Date(b.dateSubmitted || 0) - new Date(a.dateSubmitted || 0),
+          );
+
+          // Display recent complaints
+          sortedComplaints.slice(0, 5).forEach((complaint) => {
+            const row = document.createElement("tr");
+
+            const values = [
+              complaint.complaintId || "N/A",
+              complaint.category || "N/A",
+              complaint.department || "N/A",
+              formatDate(complaint.dateSubmitted),
+              complaint.status || "PENDING",
+            ];
+
+            values.forEach((value) => {
+              const cell = document.createElement("td");
+              cell.textContent = value;
+              row.appendChild(cell);
+            });
+
+            tableBody.appendChild(row);
+          });
+        } catch (error) {
+          console.error("Teacher Dashboard Error:", error);
+
+          showError("Unable to load dashboard data. Please refresh the page.");
+        }
+      });
+    </script>
+  </body>
+</html>

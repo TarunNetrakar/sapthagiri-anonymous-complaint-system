@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Complaint | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">S</div>
+          <div>
+            <h3>Student Portal</h3>
+            <p>Welcome, Student</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="student-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="submit-complaint.html" class="nav-link"
+            >✚ Submit Complaint</a
+          >
+          <a href="my-complaints.html" class="nav-link">▤ My Complaints</a>
+          <a href="track-complaint.html" class="nav-link active"
+            >⌕ Track Complaint</a
+          >
+          <a href="help-support.html" class="nav-link">? Help & Support</a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Track Your Complaint</h1>
+            <p>Check the latest progress of your submitted complaint.</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">S</div>
+            <span>Student</span>
+          </div>
+        </header>
+
+        <!-- Tracking Form -->
+        <section class="tracking-page-card">
+          <div class="tracking-page-icon">⌕</div>
+
+          <h2>Complaint Status Tracker</h2>
+
+          <p class="tracking-description">
+            Enter your Complaint ID and private Tracking PIN to securely view
+            your complaint status.
+          </p>
+
+          <form id="trackingForm">
+            <div class="complaint-form-group">
+              <label for="trackingComplaintId">Complaint ID</label>
+              <input
+                type="text"
+                id="trackingComplaintId"
+                placeholder="Example: SNP-12345678"
+                required
+              />
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="trackingPin">Private Tracking PIN</label>
+              <input
+                type="password"
+                id="trackingPin"
+                placeholder="Enter your Tracking PIN"
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                required
+              />
+            </div>
+
+            <button type="submit" class="dashboard-primary-btn tracking-submit">
+              Track Complaint →
+            </button>
+
+            <p id="trackingMessage" class="login-message"></p>
+          </form>
+        </section>
+
+        <!-- Dynamic Complaint Progress -->
+        <section
+          class="tracking-result-placeholder"
+          id="complaintProgress"
+          style="display: none"
+        >
+          <h2>Complaint Progress</h2>
+
+          <div id="trackingComplaintDetails" class="tracking-complaint-details">
+            <p>
+              <strong>Complaint ID:</strong>
+              <span id="resultComplaintId">—</span>
+            </p>
+            <p>
+              <strong>Title:</strong> <span id="resultComplaintTitle">—</span>
+            </p>
+            <p>
+              <strong>Category:</strong>
+              <span id="resultComplaintCategory">—</span>
+            </p>
+            <p>
+              <strong>Status:</strong> <span id="resultComplaintStatus">—</span>
+            </p>
+            <p>
+              <strong>Date Submitted:</strong>
+              <span id="resultComplaintDate">—</span>
+            </p>
+          </div>
+
+          <div class="tracking-timeline">
+            <div class="timeline-step" data-step="1">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>Submitted</h3>
+                <p>Complaint received by the system.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-step="2">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>Under Review</h3>
+                <p>Complaint is awaiting review.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-step="3">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>In Progress</h3>
+                <p>Assigned department is handling the issue.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step" data-step="4">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>Resolved</h3>
+                <p>Resolution has been recorded.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher Resolution Remarks -->
+          <div
+            id="resolutionRemarksSection"
+            class="privacy-notice"
+            style="display: none"
+          >
+            <h3>Resolution Remarks</h3>
+            <p id="resolutionRemarksText"></p>
+          </div>
+        </section>
+
+        <section class="privacy-notice">
+          <h3>🔒 Secure Complaint Tracking</h3>
+          <p>
+            Never share your Complaint ID or Tracking PIN with unauthorized
+            people. Both details are required to access your complaint tracking
+            information.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

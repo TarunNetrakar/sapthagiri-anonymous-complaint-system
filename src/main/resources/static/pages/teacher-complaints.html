@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assigned Complaints | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">T</div>
+          <div>
+            <h3>Teacher Portal</h3>
+            <p>Welcome, Teacher</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="teacher-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="teacher-complaints.html" class="nav-link active">
+            ▤ Assigned Complaints
+          </a>
+          <a href="teacher-profile.html" class="nav-link">♙ My Profile</a>
+          <a href="teacher-help-support.html" class="nav-link">
+            ? Help & Support
+          </a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Assigned Complaints</h1>
+            <p>Review and manage complaints assigned to you.</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">T</div>
+            <span>Teacher</span>
+          </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="dashboard-stats">
+          <div class="stat-card">
+            <span>Total Assigned</span>
+            <h2 id="teacherTotalAssigned">0</h2>
+            <p>Complaints assigned to you</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Pending</span>
+            <h2 id="teacherPending">0</h2>
+            <p>Awaiting review</p>
+          </div>
+
+          <div class="stat-card">
+            <span>In Progress</span>
+            <h2 id="teacherInProgress">0</h2>
+            <p>Currently handling</p>
+          </div>
+
+          <div class="stat-card">
+            <span>Resolved</span>
+            <h2 id="teacherResolved">0</h2>
+            <p>Successfully completed</p>
+          </div>
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="complaint-filters">
+          <input
+            type="search"
+            id="teacherComplaintSearch"
+            placeholder="Search Complaint ID or title"
+          />
+
+          <select id="teacherStatusFilter">
+            <option value="">All Statuses</option>
+            <option value="PENDING">Pending</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="RESOLVED">Resolved</option>
+          </select>
+        </section>
+
+        <!-- Assigned Complaints -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>My Assigned Records</h2>
+            <p>Complaints assigned to your account.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="teacherComplaintsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-table">
+                    Loading assigned complaints...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Student Privacy Protection</h3>
+          <p>
+            Student identities and private Tracking PINs must remain
+            confidential. Only complaint information necessary for resolution
+            should be accessed.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+
+    <!-- Teacher Complaint Management -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const tableBody = document.getElementById("teacherComplaintsTableBody");
+
+        const searchInput = document.getElementById("teacherComplaintSearch");
+
+        const statusFilter = document.getElementById("teacherStatusFilter");
+
+        const totalElement = document.getElementById("teacherTotalAssigned");
+
+        const pendingElement = document.getElementById("teacherPending");
+
+        const progressElement = document.getElementById("teacherInProgress");
+
+        const resolvedElement = document.getElementById("teacherResolved");
+
+        let complaints = [];
+
+        function formatDate(value) {
+          if (!value) return "N/A";
+
+          const date = new Date(value);
+
+          return Number.isNaN(date.getTime())
+            ? "N/A"
+            : date.toLocaleDateString("en-IN");
+        }
+
+        function updateStatistics() {
+          totalElement.textContent = complaints.length;
+
+          pendingElement.textContent = complaints.filter(
+            (c) => c.status === "PENDING",
+          ).length;
+
+          progressElement.textContent = complaints.filter(
+            (c) => c.status === "IN_PROGRESS",
+          ).length;
+
+          resolvedElement.textContent = complaints.filter(
+            (c) => c.status === "RESOLVED",
+          ).length;
+        }
+
+        function createCell(value) {
+          const cell = document.createElement("td");
+          cell.textContent = value || "N/A";
+          return cell;
+        }
+
+        function renderComplaints() {
+          tableBody.innerHTML = "";
+
+          const search = searchInput.value.trim().toLowerCase();
+          const selectedStatus = statusFilter.value;
+
+          const filtered = complaints.filter((c) => {
+            const matchesSearch =
+              (c.complaintId || "").toLowerCase().includes(search) ||
+              (c.title || "").toLowerCase().includes(search);
+
+            const matchesStatus =
+              !selectedStatus || c.status === selectedStatus;
+
+            return matchesSearch && matchesStatus;
+          });
+
+          if (filtered.length === 0) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 7;
+            cell.className = "empty-table";
+            cell.textContent = "No matching complaints found.";
+
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+            return;
+          }
+
+          filtered.forEach((complaint) => {
+            const row = document.createElement("tr");
+
+            row.appendChild(createCell(complaint.complaintId));
+            row.appendChild(createCell(complaint.title));
+            row.appendChild(createCell(complaint.category));
+            row.appendChild(createCell(complaint.department));
+            row.appendChild(createCell(formatDate(complaint.dateSubmitted)));
+            row.appendChild(createCell(complaint.status.replace("_", " ")));
+
+            const actionCell = document.createElement("td");
+
+            const actionButton = document.createElement("button");
+            actionButton.type = "button";
+            actionButton.className = "dashboard-primary-btn";
+            actionButton.textContent =
+              complaint.status === "RESOLVED" ? "Resolved" : "Update Status";
+
+            actionButton.disabled = complaint.status === "RESOLVED";
+
+            if (complaint.status !== "RESOLVED") {
+              actionButton.addEventListener("click", () => {
+                openUpdateForm(complaint);
+              });
+            }
+
+            actionCell.appendChild(actionButton);
+            row.appendChild(actionCell);
+
+            tableBody.appendChild(row);
+          });
+        }
+
+        async function loadComplaints() {
+          tableBody.innerHTML =
+            '<tr><td colspan="7" class="empty-table">Loading complaints...</td></tr>';
+
+          try {
+            const response = await fetch("/api/complaints/assigned", {
+              method: "GET",
+              credentials: "same-origin",
+            });
+
+            if (response.status === 401 || response.status === 403) {
+              throw new Error(
+                "Session expired or teacher access denied. Please log in again.",
+              );
+            }
+
+            if (!response.ok) {
+              throw new Error("Unable to load assigned complaints.");
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+              throw new Error("Invalid complaint data received.");
+            }
+
+            complaints = data.map((c) => ({
+              ...c,
+              status: (c.status || "PENDING").toUpperCase(),
+            }));
+
+            updateStatistics();
+            renderComplaints();
+          } catch (error) {
+            console.error("Teacher complaints error:", error);
+
+            tableBody.innerHTML = "";
+
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+
+            cell.colSpan = 7;
+            cell.className = "empty-table";
+            cell.textContent = error.message;
+
+            row.appendChild(cell);
+            tableBody.appendChild(row);
+          }
+        }
+
+        function openUpdateForm(complaint) {
+          const existing = document.getElementById("teacherUpdatePanel");
+
+          if (existing) existing.remove();
+
+          const panel = document.createElement("section");
+          panel.id = "teacherUpdatePanel";
+          panel.className = "dashboard-section";
+
+          const heading = document.createElement("h2");
+          heading.textContent = "Update Complaint";
+
+          const complaintInfo = document.createElement("p");
+          complaintInfo.textContent =
+            complaint.complaintId + " — " + complaint.title;
+
+          const statusLabel = document.createElement("label");
+          statusLabel.textContent = "Complaint Status";
+
+          const statusSelect = document.createElement("select");
+          statusSelect.id = "updateComplaintStatus";
+          statusSelect.style.display = "block";
+          statusSelect.style.width = "100%";
+          statusSelect.style.margin = "10px 0";
+
+          const statuses = [
+            { value: "IN_PROGRESS", label: "In Progress" },
+            { value: "RESOLVED", label: "Resolved" },
+          ];
+
+          statuses.forEach((status) => {
+            const option = document.createElement("option");
+            option.value = status.value;
+            option.textContent = status.label;
+            statusSelect.appendChild(option);
+          });
+
+          const remarksLabel = document.createElement("label");
+          remarksLabel.textContent = "Resolution Remarks";
+
+          const remarks = document.createElement("textarea");
+          remarks.id = "updateResolutionRemarks";
+          remarks.maxLength = 2000;
+          remarks.rows = 4;
+          remarks.placeholder =
+            "Enter the action taken or resolution details...";
+          remarks.style.display = "block";
+          remarks.style.width = "100%";
+          remarks.style.margin = "10px 0";
+
+          const message = document.createElement("p");
+          message.id = "teacherUpdateMessage";
+
+          const saveButton = document.createElement("button");
+          saveButton.type = "button";
+          saveButton.className = "dashboard-primary-btn";
+          saveButton.textContent = "Save Update";
+
+          const cancelButton = document.createElement("button");
+          cancelButton.type = "button";
+          cancelButton.textContent = "Cancel";
+          cancelButton.style.marginLeft = "10px";
+
+          cancelButton.addEventListener("click", () => panel.remove());
+
+          saveButton.addEventListener("click", async () => {
+            const newStatus = statusSelect.value;
+            const resolutionRemarks = remarks.value.trim();
+
+            if (newStatus === "RESOLVED" && !resolutionRemarks) {
+              message.textContent =
+                "Resolution remarks are required to resolve a complaint.";
+              return;
+            }
+
+            saveButton.disabled = true;
+            message.textContent = "Saving update...";
+
+            try {
+              const csrfResponse = await fetch("/api/auth/csrf", {
+                credentials: "same-origin",
+              });
+
+              if (!csrfResponse.ok) {
+                throw new Error("Unable to retrieve security token.");
+              }
+
+              const csrfData = await csrfResponse.json();
+
+              const response = await fetch(
+                "/api/complaints/teacher/update-status",
+                {
+                  method: "PUT",
+                  credentials: "same-origin",
+                  headers: {
+                    "Content-Type": "application/json",
+                    [csrfData.headerName]: csrfData.token,
+                  },
+                  body: JSON.stringify({
+                    complaintId: complaint.complaintId,
+                    status: newStatus,
+                    resolutionRemarks: resolutionRemarks,
+                  }),
+                },
+              );
+
+              const result = await response.json();
+
+              if (!response.ok) {
+                throw new Error(
+                  result.message || "Unable to update complaint.",
+                );
+              }
+
+              message.textContent = "Complaint status updated successfully.";
+
+              await loadComplaints();
+
+              panel.remove();
+            } catch (error) {
+              console.error("Status update error:", error);
+              message.textContent = error.message;
+              saveButton.disabled = false;
+            }
+          });
+
+          panel.appendChild(heading);
+          panel.appendChild(complaintInfo);
+          panel.appendChild(statusLabel);
+          panel.appendChild(statusSelect);
+          panel.appendChild(remarksLabel);
+          panel.appendChild(remarks);
+          panel.appendChild(message);
+          panel.appendChild(saveButton);
+          panel.appendChild(cancelButton);
+
+          document.querySelector(".dashboard-main").appendChild(panel);
+
+          panel.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }
+
+        searchInput.addEventListener("input", renderComplaints);
+        statusFilter.addEventListener("change", renderComplaints);
+
+        loadComplaints();
+      });
+    </script>
+  </body>
+</html>

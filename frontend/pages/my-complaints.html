@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Complaints | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">S</div>
+          <div>
+            <h3>Student Portal</h3>
+            <p>Welcome, Student</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="student-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="submit-complaint.html" class="nav-link"
+            >✚ Submit Complaint</a
+          >
+          <a href="my-complaints.html" class="nav-link active"
+            >▤ My Complaints</a
+          >
+          <a href="track-complaint.html" class="nav-link">⌕ Track Complaint</a>
+          <a href="help-support.html" class="nav-link">? Help & Support</a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>My Complaints</h1>
+            <p>View and manage all your submitted complaints.</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">S</div>
+            <span>Student</span>
+          </div>
+        </header>
+
+        <!-- Page Heading -->
+        <section class="dashboard-section">
+          <div class="complaints-page-heading">
+            <div>
+              <h2>Complaint Management</h2>
+              <p>Review your complaint history and current progress.</p>
+            </div>
+
+            <a
+              href="submit-complaint.html"
+              class="dashboard-primary-btn"
+              style="text-decoration: none"
+            >
+              + New Complaint
+            </a>
+          </div>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="complaint-filters">
+          <input
+            type="search"
+            id="complaintSearch"
+            placeholder="Search Complaint ID or title"
+          />
+
+          <select id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="Academic">Academic</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Infrastructure">Infrastructure</option>
+            <option value="Laboratory">Laboratory</option>
+            <option value="Hostel">Hostel</option>
+            <option value="Library">Library</option>
+            <option value="Canteen">Canteen</option>
+            <option value="Transport">Transport</option>
+            <option value="Other">Other</option>
+          </select>
+        </section>
+
+        <!-- Complaint Records -->
+        <section class="dashboard-section">
+          <div class="section-heading">
+            <h2>Complaint Records</h2>
+            <p>Your submitted complaints will appear here.</p>
+          </div>
+
+          <div class="dashboard-table-wrapper">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Complaint Title</th>
+                  <th>Category</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="complaintsTableBody">
+                <tr>
+                  <td colspan="6" class="empty-table">Loading complaints...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Your Complaint Privacy</h3>
+          <p>
+            Your complaint records are available through your authenticated
+            account. Keep your private Tracking PIN secure.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

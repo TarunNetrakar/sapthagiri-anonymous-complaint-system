@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Complaint | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+          />
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-avatar">S</div>
+          <div>
+            <h3>Student Portal</h3>
+            <p>Welcome, Student</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="student-dashboard.html" class="nav-link">⌂ Dashboard</a>
+          <a href="submit-complaint.html" class="nav-link"
+            >✚ Submit Complaint</a
+          >
+          <a href="my-complaints.html" class="nav-link">▤ My Complaints</a>
+          <a href="track-complaint.html" class="nav-link active"
+            >⌕ Track Complaint</a
+          >
+          <a href="help-support.html" class="nav-link">? Help & Support</a>
+        </nav>
+
+        <a href="login.html" class="sidebar-logout">↪ Logout</a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <h1>Track Your Complaint</h1>
+            <p>Check the latest progress of your submitted complaint.</p>
+          </div>
+
+          <div class="header-profile">
+            <div class="user-avatar">S</div>
+            <span>Student</span>
+          </div>
+        </header>
+
+        <!-- Tracking Form -->
+        <section class="tracking-page-card">
+          <div class="tracking-page-icon">⌕</div>
+
+          <h2>Complaint Status Tracker</h2>
+
+          <p class="tracking-description">
+            Enter your Complaint ID and private Tracking PIN to securely view
+            your complaint status.
+          </p>
+
+          <form id="trackingForm">
+            <div class="complaint-form-group">
+              <label for="trackingComplaintId">Complaint ID</label>
+              <input
+                type="text"
+                id="trackingComplaintId"
+                placeholder="Example: SNP20260001"
+                required
+              />
+            </div>
+
+            <div class="complaint-form-group">
+              <label for="trackingPin">Private Tracking PIN</label>
+              <input
+                type="password"
+                id="trackingPin"
+                placeholder="Enter your Tracking PIN"
+                required
+              />
+            </div>
+
+            <button type="submit" class="dashboard-primary-btn tracking-submit">
+              Track Complaint →
+            </button>
+
+            <p id="trackingMessage" class="login-message"></p>
+          </form>
+        </section>
+
+        <!-- Tracking Result Placeholder -->
+        <section class="tracking-result-placeholder" id="complaintProgress">
+          <h2>Complaint Progress</h2>
+
+          <p>
+            Your complaint details and status history will appear here after
+            successful verification.
+          </p>
+
+          <div class="tracking-timeline">
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>Submitted</h3>
+                <p>Complaint received by the system.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>Under Review</h3>
+                <p>Complaint is awaiting review.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>In Progress</h3>
+                <p>Assigned department is handling the issue.</p>
+              </div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="timeline-dot"></div>
+              <div>
+                <h3>Resolved</h3>
+                <p>Resolution has been recorded.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+          <h3>🔒 Secure Complaint Tracking</h3>
+          <p>
+            Never share your Complaint ID or Tracking PIN with unauthorized
+            people. Both details are required to access your complaint tracking
+            information.
+          </p>
+        </section>
+
+        <footer class="dashboard-footer">
+          © 2026 Sapthagiri NPS University. Anonymous College Complaint
+          Management System.
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>

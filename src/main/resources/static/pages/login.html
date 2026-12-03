@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Sapthagiri NPS University</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="login-body">
+    <main class="login-container">
+      <div class="login-card">
+        <!-- Single University Logo -->
+        <div class="university-brand">
+          <img
+            src="../assets/university-logo.png"
+            alt="Sapthagiri NPS University"
+            class="university-logo"
+          />
+        </div>
+
+        <div class="login-heading">
+          <h1>Welcome Back</h1>
+          <p>Anonymous College Complaint Management System</p>
+        </div>
+
+        <h3 class="role-heading">Select Your Login Role</h3>
+
+        <div class="role-options">
+          <button class="role-btn active" data-role="Student" type="button">
+            🎓 Student
+          </button>
+
+          <button class="role-btn" data-role="Teacher" type="button">
+            👨‍🏫 Teacher
+          </button>
+
+          <button class="role-btn" data-role="Admin" type="button">
+            🛡 Admin
+          </button>
+        </div>
+
+        <form id="loginForm">
+          <input type="hidden" id="selectedRole" value="Student" />
+
+          <div class="form-group">
+            <label for="username">University ID / Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter your University ID"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <div class="login-options">
+            <label>
+              <input type="checkbox" id="remember" />
+              Remember me
+            </label>
+
+            <a href="#" id="forgotPassword">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="login-submit">Login to Portal →</button>
+
+          <p id="loginMessage" class="login-message"></p>
+        </form>
+
+        <div class="student-register">
+          New student?
+          <a href="#" id="registerLink">Create an account</a>
+        </div>
+
+        <div class="login-footer">
+          © 2026 Sapthagiri NPS University
+          <br />
+          Your Voice Matters. Your Identity Stays Private.
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>
